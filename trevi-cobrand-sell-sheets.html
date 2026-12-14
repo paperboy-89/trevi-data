@@ -292,7 +292,7 @@ function frontHTML(c){
     pill('03','Double-Duty Value','Most perks do one job. This one does two: it keeps people hydrated and keeps your brand in their hands. Every dollar works twice.')+
   '</div>'+
   '<section class="product"><div class="eyebrow muted">What\'s inside every stick</div>'+
-    '<div class="row"><h2>Hydration That Actually Tastes Good.</h2><p>Bold, fruit-forward flavors people actually reach for, backed by our Everyday Hydration formula: 3x the electrolytes of a sports drink, 0g sugar and 5 vitamins &amp; minerals.</p></div>'+
+    '<div class="row"><h2>Hydration That Actually Tastes Good.</h2><p>Bold, fruit-forward flavors people actually reach for, backed by our Everyday Hydration formula: 3x the electrolytes of a sports drink, 0g sugar and 7 vitamins &amp; minerals.</p></div>'+
     '<div class="claims">'+CLAIMS.map(function(k){ return '<div class="claim"><img src="'+ASSETS.icons[k[0]]+'" alt=""><span>'+k[1]+'</span></div>'; }).join('')+'</div>'+
   '</section>'+
   '<footer class="foot"><p>'+CONTACT+'</p></footer>';
@@ -435,7 +435,7 @@ wireDrop('stickDrop','stickFile','stick');
 
 /* PDF: the browser's print dialog, Save as PDF, named after the company */
 function pdf(){
-  var t=document.title; document.title='Trevi x '+(cur().name||'Company')+' - Sell Sheet';
+  var t=document.title; document.title='Trevi x '+(cur().name||'Company')+' - Custom Hydration';
   var restore=function(){ document.title=t; window.removeEventListener('afterprint', restore); };
   window.addEventListener('afterprint', restore);
   window.print();
