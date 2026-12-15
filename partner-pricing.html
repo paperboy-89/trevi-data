@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trevi Partner Price Sheet</title>
+<!--
+  EDIT HERE: Custom Hydration volume tiers (order minimums recalculate).
+  Link options:  ?mode=stepped  shows stepped tiers (default is flat rate)
+                 ?custom=off    hides the Custom Hydration section
+-->
+<script>
+window.PRICE_SHEET = {
+  tier1Moq: 25000,   tier1Price: 0.70,
+  tier2Moq: 100000,  tier2Price: 0.60
+};
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#1d3768}a:hover{color:#5490fb}
+.pt{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #dde4ee;border-radius:10px;font-family:'Montserrat',system-ui,sans-serif}
+.pt th{background:#1d3768;color:#ffffff;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;text-align:left;padding:10px 14px;line-height:1.25;vertical-align:bottom}
+.pt td,.pt tbody th{font-size:13px;color:#22304d;padding:0 14px;height:40px;border-top:1px solid #dde4ee;vertical-align:middle;text-align:left;background:#ffffff}
+.pt tbody tr:first-child td,.pt tbody tr:first-child th{border-top:0}
+.pt tbody th{font-weight:600;color:#1d3768;letter-spacing:0;text-transform:none}
+.ct thead th{background:#ffffff;color:#1d3768;border-bottom:1.5px solid #1d3768}
+.ct td,.ct tbody th{height:46px;background:rgba(255,255,255,.7)}
+html{background:#eef2f7}
+body{background:#eef2f7;font-family:'Montserrat',system-ui,sans-serif}
+.bar{max-width:816px;margin:24px auto 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:#33405a}
+.bar button{font:600 13px 'Montserrat',sans-serif;border:1.5px solid #1d3768;background:#fff;color:#1d3768;border-radius:999px;padding:8px 16px;cursor:pointer;min-height:40px}
+.bar button[aria-pressed="true"]{background:#1d3768;color:#fff}
+.bar .sp{flex:1}
+.wrap{display:flex;justify-content:center;padding:0 12px 40px}
+.sheet{box-shadow:0 24px 48px -16px rgba(15,31,66,.28);flex:none}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:letter;margin:0}
+@media print{html,body{background:#fff}.bar{display:none}.wrap{padding:0}.sheet{box-shadow:none}}
+@media (max-width:840px){.wrap{justify-content:flex-start;overflow-x:auto}}
+</style>
+</head>
+<body>
+<div class="bar" role="toolbar" aria-label="Sheet options">
+<button type="button" id="bFlat" aria-pressed="true">Flat rate</button>
+<button type="button" id="bStep" aria-pressed="false">Stepped tiers</button>
+<button type="button" id="bCustom" aria-pressed="true">Custom Hydration</button>
+<span class="sp"></span>
+<button type="button" id="bPrint">Print / Save PDF</button>
+</div>
+<div class="wrap">
+<div class="sheet" style="width: 816px; height: 1056px; box-sizing: border-box; display: flex; flex-direction: column; background: #ffffff; font-family: 'Montserrat', system-ui, sans-serif; color: #22304d; overflow: hidden">
+
+<header style="background: linear-gradient(118deg, #182671 0%, #1d3768 42%, #5490fb 82%, #6edaee 100%); padding: 32px 48px 30px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<img src="data:image/png;base64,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" alt="Trevi" style="height: 36px; width: 110px; object-fit: contain; object-position: left center">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #76cfe4">WHOLESALE PARTNER PROGRAM</p>
+<h1 style="margin: 0; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 44px; line-height: 1.05; color: #ffffff">Partner Price Sheet</h1>
+</div>
+</div>
+<div style="background: rgba(255,255,255,.94); border-radius: 16px; padding: 14px 18px; min-width: 200px; display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #4a586e">PREPARED FOR</p>
+<p style="margin: 0; font-size: 16px; font-weight: 700; color: #1d3768">[PARTNER NAME]</p>
+<p style="margin: 0; font-size: 12px; color: #4a586e">Effective [DATE]</p>
+</div>
+</header>
+
+<main style="flex: 1 1 auto; padding: 28px 48px 0; display: flex; flex-direction: column; gap: 26px">
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px">
+<h2 style="margin: 0; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1.2; color: #1d3768">Core Wholesale</h2>
+<span style="background: #e6f6fb; color: #1d3768; border-radius: 999px; padding: 6px 14px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em"><span id="modeLabel">FLAT PARTNER RATE</span></span>
+</div>
+
+<div id="flat">
+<table class="pt">
+<thead>
+<tr>
+<th scope="col" style="width: 36%">Product</th>
+<th scope="col" style="width: 14%">Size</th>
+<th scope="col" style="width: 17%; text-align: right">Units / case</th>
+<th scope="col" style="width: 14%; text-align: right">MSRP</th>
+<th scope="col" style="width: 18%; text-align: right; background: #5490fb">Partner price</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Everyday Hydration Sticks</th><td>20 ct</td><td style="text-align: right">[QTY]</td><td style="text-align: right">[PRICE]</td><td style="text-align: right; background: #e6f6fb; font-weight: 700; color: #1d3768">[PRICE]</td></tr>
+<tr><th scope="row">Everyday Hydration Sticks</th><td>40 ct</td><td style="text-align: right">[QTY]</td><td style="text-align: right">[PRICE]</td><td style="text-align: right; background: #e6f6fb; font-weight: 700; color: #1d3768">[PRICE]</td></tr>
+<tr><th scope="row">Everyday Hydration Tub</th><td>45 servings</td><td style="text-align: right">[QTY]</td><td style="text-align: right">[PRICE]</td><td style="text-align: right; background: #e6f6fb; font-weight: 700; color: #1d3768">[PRICE]</td></tr>
+<tr><th scope="row">Variety Pack</th><td>28 ct</td><td style="text-align: right">[QTY]</td><td style="text-align: right">[PRICE]</td><td style="text-align: right; background: #e6f6fb; font-weight: 700; color: #1d3768">[PRICE]</td></tr>
+<tr><th scope="row">Sport Rehydration Sticks</th><td>[CT]</td><td style="text-align: right">[QTY]</td><td style="text-align: right">[PRICE]</td><td style="text-align: right; background: #e6f6fb; font-weight: 700; color: #1d3768">[PRICE]</td></tr>
+</tbody>
+</table>
+<p style="margin: 8px 0 0; font-size: 12px; color: #4a586e">One partner price on every case, at any quantity. Minimum order: [MOQ] cases.</p>
+</div>
+
+<div id="stepped" style="display: none">
+<table class="pt">
+<thead>
+<tr>
+<th scope="col" style="width: 31%">Product</th>
+<th scope="col" style="width: 15%">Size</th>
+<th scope="col" style="width: 18%; text-align: right">1–[X] cases</th>
+<th scope="col" style="width: 18%; text-align: right">[X]–[Y] cases</th>
+<th scope="col" style="width: 18%; text-align: right; background: #5490fb">[Y]+ cases</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Everyday Hydration Sticks</th><td>20 ct</td><td style="text-align: right">[PRICE]</td><td style="text-align: right">[PRICE]</td><td style="text-align: right; background: #e6f6fb; font-weight: 700; color: #1d3768">[PRICE]</td></tr>
+<tr><th scope="row">Everyday Hydration Sticks</th><td>40 ct</td><td style="text-align: right">[PRICE]</td><td style="text-align: right">[PRICE]</td><td style="text-align: right; background: #e6f6fb; font-weight: 700; color: #1d3768">[PRICE]</td></tr>
+<tr><th scope="row">Everyday Hydration Tub</th><td>45 servings</td><td style="text-align: right">[PRICE]</td><td style="text-align: right">[PRICE]</td><td style="text-align: right; background: #e6f6fb; font-weight: 700; color: #1d3768">[PRICE]</td></tr>
+<tr><th scope="row">Variety Pack</th><td>28 ct</td><td style="text-align: right">[PRICE]</td><td style="text-align: right">[PRICE]</td><td style="text-align: right; background: #e6f6fb; font-weight: 700; color: #1d3768">[PRICE]</td></tr>
+<tr><th scope="row">Sport Rehydration Sticks</th><td>[CT]</td><td style="text-align: right">[PRICE]</td><td style="text-align: right">[PRICE]</td><td style="text-align: right; background: #e6f6fb; font-weight: 700; color: #1d3768">[PRICE]</td></tr>
+</tbody>
+</table>
+<p style="margin: 8px 0 0; font-size: 12px; color: #4a586e">Price per unit. The more cases on one order, the lower your price. Mix and match products to reach a tier.</p>
+</div>
+</section>
+
+<section id="custom" style="display: flex; flex-direction: column; gap: 14px; background: #e6f6fb; border-radius: 16px; padding: 22px 24px 20px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #1d3768">CUSTOM HYDRATION</p>
+<h2 style="margin: 0; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1.2; color: #1d3768">Your Brand. Our Flavor.</h2>
+</div>
+<p style="margin: 0; max-width: 380px; font-size: 13px; line-height: 1.45; color: #33405a; text-align: right">Trevi stick packs made in bulk with custom packaging. The more you order, the less you pay per stick.</p>
+</div>
+<table class="pt ct">
+<thead>
+<tr>
+<th scope="col" style="width: 28%">Volume tier</th>
+<th scope="col" style="width: 26%; text-align: right">Minimum order</th>
+<th scope="col" style="width: 20%; text-align: right">Price / stick</th>
+<th scope="col" style="width: 26%; text-align: right">Order minimum ($)</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Tier 1 · Starter run</th><td style="text-align: right"><span data-v="t1Moq"></span> sticks</td><td style="text-align: right; font-weight: 700; color: #1d3768; font-size: 15px"><span data-v="t1Price"></span></td><td style="text-align: right"><span data-v="t1Total"></span></td></tr>
+<tr><th scope="row">Tier 2 · Volume run</th><td style="text-align: right"><span data-v="t2Moq"></span>+ sticks</td><td style="text-align: right; font-weight: 700; color: #1d3768; font-size: 15px"><span data-v="t2Price"></span></td><td style="text-align: right"><span data-v="t2Total"></span></td></tr>
+</tbody>
+</table>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; gap: 8px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d3768" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="12" r="10"></circle><path d="m8 12 3 3 5-6"></path></svg><span style="font-size: 12px; line-height: 1.3; color: #22304d">Your logo on every pack</span></div>
+<div style="display: flex; gap: 8px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d3768" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="12" r="10"></circle><path d="m8 12 3 3 5-6"></path></svg><span style="font-size: 12px; line-height: 1.3; color: #22304d">Choice of Trevi flavors</span></div>
+<div style="display: flex; gap: 8px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d3768" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="12" r="10"></circle><path d="m8 12 3 3 5-6"></path></svg><span style="font-size: 12px; line-height: 1.3; color: #22304d">Proof approved before production</span></div>
+<div style="display: flex; gap: 8px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d3768" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span style="font-size: 12px; line-height: 1.3; color: #22304d">Lead time: [X] weeks</span></div>
+</div>
+</section>
+</main>
+
+<footer style="background: #1d3768; color: #ffffff; padding: 22px 48px 20px; display: flex; flex-direction: column; gap: 14px; margin-top: 24px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #76cfe4">HOW TO ORDER</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #ffffff">Approved partners order at drinktrevi.com through the Partner Portal. Your pricing applies automatically at checkout.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #76cfe4">YOUR CONTACT</p>
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: #ffffff">Nathan Wood | Direct Sales</p>
+<p style="margin: 0; font-size: 13px; color: #ffffff">nathan@drinktrevi.com</p>
+</div>
+</div>
+<p style="margin: 0; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.22); font-size: 12px; color: rgba(255,255,255,.8)">Prices in USD and subject to change. Valid through [DATE]. Every Sip Counts: 10% of profits donated annually.</p>
+</footer>
+</div>
+</div>
+<script>
+(function(){
+var c=window.PRICE_SHEET,q=new URLSearchParams(location.search);
+function n(v){return Math.round(v).toLocaleString('en-US')}
+function m(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function w(v){return '$'+Math.round(v).toLocaleString('en-US')}
+var v={t1Moq:n(c.tier1Moq),t1Price:m(c.tier1Price),t1Total:w(c.tier1Moq*c.tier1Price),
+t2Moq:n(c.tier2Moq),t2Price:m(c.tier2Price),t2Total:w(c.tier2Moq*c.tier2Price)};
+document.querySelectorAll('[data-v]').forEach(function(e){e.textContent=v[e.dataset.v]});
+var $=function(i){return document.getElementById(i)};
+function mode(s){$('flat').style.display=s?'none':'block';$('stepped').style.display=s?'block':'none';
+$('modeLabel').textContent=s?'STEPPED VOLUME PRICING':'FLAT PARTNER RATE';
+$('bFlat').setAttribute('aria-pressed',!s);$('bStep').setAttribute('aria-pressed',s)}
+function cust(on){$('custom').style.display=on?'flex':'none';$('bCustom').setAttribute('aria-pressed',on)}
+mode(q.get('mode')==='stepped');cust(q.get('custom')!=='off');
+$('bFlat').onclick=function(){mode(false)};$('bStep').onclick=function(){mode(true)};
+$('bCustom').onclick=function(){cust($('bCustom').getAttribute('aria-pressed')!=='true')};
+$('bPrint').onclick=function(){window.print()};
+})();
+</script>
+</body>
+</html>
