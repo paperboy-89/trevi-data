@@ -9,7 +9,7 @@
   Link options:  ?mode=stepped  shows stepped tiers (default is flat rate)
                  ?custom=off    hides the Custom Hydration section
 -->
-<script>
+<script id="price-config">
 window.PRICE_SHEET = {
   tier1Moq: 25000,   tier1Price: 0.70,
   tier2Moq: 100000,  tier2Price: 0.60
@@ -35,9 +35,25 @@ body{background:#eef2f7;font-family:'Montserrat',system-ui,sans-serif}
 .bar .sp{flex:1}
 .wrap{display:flex;justify-content:center;padding:0 12px 40px}
 .sheet{box-shadow:0 24px 48px -16px rgba(15,31,66,.28);flex:none}
+.editbar{max-width:816px;margin:0 auto 12px;background:#fff;border:1.5px solid #1d3768;border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:12px;font-size:13px;color:#22304d;box-sizing:border-box}
+.editbar[hidden]{display:none}
+.editbar .eh{margin:0;line-height:1.45}
+.tiers{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
+.tiers .tl{font-weight:700;color:#1d3768;width:100%;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.tiers label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#33405a}
+.tiers input{font:500 14px 'Montserrat',sans-serif;width:120px;height:40px;box-sizing:border-box;border:1.5px solid #c3cddc;border-radius:10px;padding:0 10px;color:#1d3768}
+.tiers input:focus{outline:none;border-color:#1d3768;box-shadow:0 0 0 3px rgba(118,207,228,.6)}
+.eact{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.eact button{font:600 13px 'Montserrat',sans-serif;border:1.5px solid #1d3768;background:#fff;color:#1d3768;border-radius:999px;padding:8px 16px;cursor:pointer;min-height:40px}
+.eact button.pri{background:#1d3768;color:#fff}
+.saved{font-size:12px;color:#4a586e}
+body.editing .sheet [data-k]{outline:1px dashed rgba(84,144,251,.55);outline-offset:1px;cursor:text}
+body.editing .sheet [data-k]:hover{outline-color:#5490fb}
+body.editing .sheet [data-k]:focus{outline:2px solid #5490fb;background-color:rgba(118,207,228,.18)}
+body.editing .sheet [data-k].ph{background-color:#fff4c2;color:#22304d !important}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @page{size:letter;margin:0}
-@media print{html,body{background:#fff}.bar{display:none}.wrap{padding:0}.sheet{box-shadow:none}}
+@media print{html,body{background:#fff}.bar,.editbar{display:none}.wrap{padding:0}.sheet{box-shadow:none}}
 @media (max-width:840px){.wrap{justify-content:flex-start;overflow-x:auto}}
 </style>
 </head>
@@ -47,7 +63,24 @@ body{background:#eef2f7;font-family:'Montserrat',system-ui,sans-serif}
 <button type="button" id="bStep" aria-pressed="false">Stepped tiers</button>
 <button type="button" id="bCustom" aria-pressed="true">Custom Hydration</button>
 <span class="sp"></span>
+<button type="button" id="bEdit" aria-pressed="false">Edit</button>
 <button type="button" id="bPrint">Print / Save PDF</button>
+</div>
+<div class="editbar" id="editbar" hidden>
+<p class="eh"><strong>Editing.</strong> Click any text on the sheet to change it. Highlighted text still has a placeholder. Changes save in this browser automatically.</p>
+<div class="tiers">
+<span class="tl">Custom Hydration tiers</span>
+<label>Tier 1 min <input type="number" id="i1m" min="0" step="1000"></label>
+<label>Tier 1 $/stick <input type="number" id="i1p" min="0" step="0.01"></label>
+<label>Tier 2 min <input type="number" id="i2m" min="0" step="1000"></label>
+<label>Tier 2 $/stick <input type="number" id="i2p" min="0" step="0.01"></label>
+</div>
+<div class="eact">
+<button type="button" id="bDone" class="pri">Done editing</button>
+<button type="button" id="bDownload">Download updated HTML</button>
+<button type="button" id="bReset">Reset to published version</button>
+<span id="saved" class="saved" aria-live="polite"></span>
+</div>
 </div>
 <div class="wrap">
 <div class="sheet" style="width: 816px; height: 1056px; box-sizing: border-box; display: flex; flex-direction: column; background: #ffffff; font-family: 'Montserrat', system-ui, sans-serif; color: #22304d; overflow: hidden">
@@ -169,22 +202,69 @@ body{background:#eef2f7;font-family:'Montserrat',system-ui,sans-serif}
 </div>
 <script>
 (function(){
-var c=window.PRICE_SHEET,q=new URLSearchParams(location.search);
+var c=window.PRICE_SHEET,q=new URLSearchParams(location.search),$=function(i){return document.getElementById(i)};
+var sheet=document.querySelector('.sheet');
 function n(v){return Math.round(v).toLocaleString('en-US')}
-function m(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function m(v){return '$'+Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function w(v){return '$'+Math.round(v).toLocaleString('en-US')}
-var v={t1Moq:n(c.tier1Moq),t1Price:m(c.tier1Price),t1Total:w(c.tier1Moq*c.tier1Price),
+function calc(){var v={t1Moq:n(c.tier1Moq),t1Price:m(c.tier1Price),t1Total:w(c.tier1Moq*c.tier1Price),
 t2Moq:n(c.tier2Moq),t2Price:m(c.tier2Price),t2Total:w(c.tier2Moq*c.tier2Price)};
-document.querySelectorAll('[data-v]').forEach(function(e){e.textContent=v[e.dataset.v]});
-var $=function(i){return document.getElementById(i)};
+document.querySelectorAll('[data-v]').forEach(function(e){e.textContent=v[e.dataset.v]})}
 function mode(s){$('flat').style.display=s?'none':'block';$('stepped').style.display=s?'block':'none';
 $('modeLabel').textContent=s?'STEPPED VOLUME PRICING':'FLAT PARTNER RATE';
 $('bFlat').setAttribute('aria-pressed',!s);$('bStep').setAttribute('aria-pressed',s)}
 function cust(on){$('custom').style.display=on?'flex':'none';$('bCustom').setAttribute('aria-pressed',on)}
+
+/* editable text: every text block on the sheet except computed values */
+var eds=[];
+sheet.querySelectorAll('h1,h2,p,th,td,span').forEach(function(e){
+  if(e.closest('[data-v]')||e.querySelector('[data-v]')||e.id==='modeLabel'||e.querySelector('#modeLabel'))return;
+  if(e.tagName==='SPAN'&&!e.closest('[data-k]')&&e.children.length===0&&e.parentElement.closest('th,td,p'))return;
+  if(e.querySelector('p,th,td,span:not([data-v])'))return;
+  if(!e.textContent.trim())return;
+  eds.push(e)});
+eds.forEach(function(e,i){e.setAttribute('data-k',i)});
+var base='';eds.forEach(function(e){base+=e.innerHTML+'|'});
+var h=0;for(var i=0;i<base.length;i++){h=(h*31+base.charCodeAt(i))|0}
+var KEY='trevi-partner-pricing:'+h;
+function mark(){eds.forEach(function(e){e.classList.toggle('ph',/\[[^\]]*\]/.test(e.textContent))})}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;
+  (d.t||[]).forEach(function(t,i){if(eds[i]&&t!=null)eds[i].textContent=t});
+  if(d.c)for(var k in d.c)c[k]=d.c[k];}catch(e){}}
+var tm;function save(){clearTimeout(tm);tm=setTimeout(function(){
+  try{localStorage.setItem(KEY,JSON.stringify({t:eds.map(function(e){return e.textContent}),c:c}));$('saved').textContent='Saved in this browser'}catch(e){$('saved').textContent='Could not save in this browser; download the HTML to keep changes'}},300)}
+load();calc();mark();
 mode(q.get('mode')==='stepped');cust(q.get('custom')!=='off');
 $('bFlat').onclick=function(){mode(false)};$('bStep').onclick=function(){mode(true)};
 $('bCustom').onclick=function(){cust($('bCustom').getAttribute('aria-pressed')!=='true')};
-$('bPrint').onclick=function(){window.print()};
+$('bPrint').onclick=function(){if(document.body.classList.contains('editing'))edit(false);window.print()};
+
+var ins={i1m:'tier1Moq',i1p:'tier1Price',i2m:'tier2Moq',i2p:'tier2Price'};
+Object.keys(ins).forEach(function(id){var el=$(id);el.addEventListener('input',function(){var v=parseFloat(el.value);if(!isNaN(v)){c[ins[id]]=v;calc();save()}})});
+function edit(on){document.body.classList.toggle('editing',on);$('editbar').hidden=!on;$('bEdit').setAttribute('aria-pressed',on);
+  $('bEdit').textContent=on?'Editing…':'Edit';
+  eds.forEach(function(e){if(on)e.setAttribute('contenteditable','plaintext-only');else e.removeAttribute('contenteditable')});
+  if(on)Object.keys(ins).forEach(function(id){$(id).value=c[ins[id]]})}
+$('bEdit').onclick=function(){edit(!document.body.classList.contains('editing'))};
+$('bDone').onclick=function(){edit(false)};
+sheet.addEventListener('input',function(){mark();save()});
+sheet.addEventListener('paste',function(ev){if(!ev.target.closest('[data-k]'))return;ev.preventDefault();
+  var t=(ev.clipboardData||window.clipboardData).getData('text/plain');document.execCommand('insertText',false,t)});
+sheet.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target.closest('[data-k]')){ev.preventDefault();ev.target.blur()}});
+$('bReset').onclick=function(){try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
+$('bDownload').onclick=function(){
+  var was=document.body.classList.contains('editing');edit(false);
+  var doc=document.documentElement.cloneNode(true);
+  doc.querySelectorAll('[data-k]').forEach(function(e){e.removeAttribute('data-k');e.classList.remove('ph');if(!e.className)e.removeAttribute('class')});
+  doc.querySelector('body').classList.remove('editing');if(!doc.querySelector('body').className)doc.querySelector('body').removeAttribute('class');
+  var f=doc.querySelector('#flat'),st=doc.querySelector('#stepped'),cu=doc.querySelector('#custom'),ml=doc.querySelector('#modeLabel');
+  f.removeAttribute('style');st.setAttribute('style','display: none');cu.setAttribute('style',cu.getAttribute('style').replace(/display: none/,'display: flex'));ml.textContent='FLAT PARTNER RATE';
+  doc.querySelectorAll('[data-v]').forEach(function(e){e.textContent=''});
+  doc.querySelectorAll('#price-config').forEach(function(s){{
+    s.textContent='\nwindow.PRICE_SHEET = {\n  tier1Moq: '+c.tier1Moq+',   tier1Price: '+Number(c.tier1Price).toFixed(2)+',\n  tier2Moq: '+c.tier2Moq+',  tier2Price: '+Number(c.tier2Price).toFixed(2)+'\n};\n'}});
+  var html='<!doctype html>\n'+doc.outerHTML;
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='partner-pricing.html';document.body.appendChild(a);a.click();a.remove();
+  if(was)edit(true)};
 })();
 </script>
 </body>
