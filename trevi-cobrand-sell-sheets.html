@@ -58,6 +58,13 @@ button,input{font:inherit}
 .drop .txt{font:500 12px/1.4 var(--body);color:var(--n700)}
 .drop .txt b{color:var(--navy)}
 .drop input{display:none}
+.toggle{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;font:500 13px/1.3 var(--body);color:var(--n700)}
+.toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.toggle .sw{width:42px;height:24px;border-radius:999px;background:var(--n300);position:relative;flex-shrink:0;transition:background .2s}
+.toggle .sw::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:999px;background:#fff;transition:transform .2s}
+.toggle input:checked+.sw{background:var(--navy)}
+.toggle input:checked+.sw::after{transform:translateX(18px)}
+.toggle input:focus-visible+.sw{outline:3px solid var(--sky);outline-offset:2px}
 .actions{display:flex;flex-direction:column;gap:10px;padding-top:4px;border-top:1px solid var(--n200)}
 .actions .btn{justify-content:center}
 .status{font:500 11.5px/1.4 var(--body);color:var(--n600);min-height:16px}
@@ -200,6 +207,10 @@ button,input{font:inherit}
         <input type="file" id="stickFile" accept="image/png,image/webp,image/*">
       </div>
     </div>
+    <div class="field">
+      <span class="lbl">Pricing</span>
+      <label class="toggle"><input type="checkbox" id="fPricing"><span class="sw" aria-hidden="true"></span><span>Show pricing on the sheet</span></label>
+    </div>
     <div class="actions">
       <button class="btn primary" id="pdfBtn2" type="button">Download PDF</button>
       <button class="btn danger" id="delBtn" type="button">Delete this company</button>
@@ -299,7 +310,9 @@ function frontHTML(c){
 }
 function backHTML(c){
   var steps=[['01','Send Your Logo','Vector logo (SVG, AI or EPS) plus your brand colors.'],['02','Pick Your Flavors','Choose one or more flavors from the Everyday Hydration lineup. Minimum 25,000 sticks per flavor.'],['03','Approve the Proof','We mock up your stick so you see it before anything prints.'],['04','We Produce &amp; Ship','Sticks arrive ready to hand out, stock or ship.']];
-  var tiles=[['25,000','Minimum per flavor, in sticks'],['14 Weeks','From proof approval'],['$0.70','Per stick at 25,000 · $0.60 at 100,000+ total'],['16','Everyday Hydration flavors']];
+  var tiles=[['25,000','Minimum per flavor, in sticks'],['14 Weeks','From proof approval']];
+  if(c.pricing!==false) tiles.push(['$0.70','Per stick at 25,000 · $0.60 at 100,000+ total']);
+  tiles.push(['16','Everyday Hydration flavors']);
   var quote=function(q,w,r){ return '<figure class="quote"><div class="mark" aria-hidden="true">“</div><blockquote>'+q+'</blockquote><figcaption><span class="who">'+w+'</span><span class="role">'+r+'</span></figcaption></figure>'; };
   return header(c,'How the Program Works')+
   '<section class="sec"><div class="head"><div class="eyebrow muted">Where your sticks go to work</div><h2>Built for Every Corner of the Company.</h2></div>'+
@@ -310,7 +323,7 @@ function backHTML(c){
     quote('The boys love the tropical set, anytime we introduce or re-introduce a new flavor set to the rotation, they\'re the first to go.','Jason McGee','Assistant Athletic Trainer, D.C. United')+'</div></section>'+
   '<section class="sec"><div class="head"><div class="eyebrow muted">How it works</div><h2>From Proof to Pallet in 14 Weeks.</h2></div>'+
     '<div class="steps">'+steps.map(function(s){ return '<div class="step"><div class="num">'+s[0]+'</div><div class="t">'+s[1]+'</div><p>'+s[2]+'</p></div>'; }).join('')+'</div></section>'+
-  '<section class="glance">'+tiles.map(function(t){ return '<div class="tile"><div class="v">'+t[0]+'</div><div class="l">'+t[1]+'</div></div>'; }).join('')+'</section>'+
+  '<section class="glance" style="grid-template-columns:repeat('+tiles.length+',minmax(0,1fr))">'+tiles.map(function(t){ return '<div class="tile"><div class="v">'+t[0]+'</div><div class="l">'+t[1]+'</div></div>'; }).join('')+'</section>'+
   '<div class="cta"><div><h2>Ready to Make It Yours?</h2><p class="contact">'+CONTACT+'</p></div>'+
     '<div class="right"><img src="'+ASSETS.wmWhite+'" alt="Trevi"><div>10% of profits donated annually.</div></div></div>';
 }
@@ -351,6 +364,7 @@ function renderPanel(){
   $('panelTitle').textContent=c.name||'Untitled';
   $('fName').value=c.name;
   $('fColor').value=c.color; $('fHex').value=c.color.toUpperCase();
+  $('fPricing').checked = c.pricing!==false;
   $('logoThumb').innerHTML=c.logo?'<img src="'+esc(src(c.logo))+'" alt="">':'<span>NO LOGO</span>';
   $('stickThumb').innerHTML=c.stick?'<img src="'+esc(src(c.stick))+'" alt="">':'<span>NO RENDER</span>';
   $('delBtn').disabled = state.companies.length<2;
@@ -374,6 +388,7 @@ window.addEventListener('resize', fit);
 $('fName').addEventListener('input', function(e){ var c=cur(); c.name=e.target.value; save(); renderTabs(); $('panelTitle').textContent=c.name||'Untitled'; renderSheet(); });
 $('fColor').addEventListener('input', function(e){ var c=cur(); c.color=e.target.value; $('fHex').value=c.color.toUpperCase(); save(); renderTabs(); renderSheet(); });
 $('fHex').addEventListener('change', function(e){ var h=normHex(e.target.value); var c=cur(); if(h){ c.color=h; $('fColor').value=h; save(); renderTabs(); renderSheet(); } e.target.value=c.color.toUpperCase(); });
+$('fPricing').addEventListener('change', function(e){ cur().pricing=e.target.checked; save(); renderSheet(); });
 $('delBtn').addEventListener('click', function(){
   if(state.companies.length<2) return;
   var c=cur(); if(!confirmDelete(c)) return;
